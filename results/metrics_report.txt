@@ -1,0 +1,61 @@
+================================================================================
+SecureText — Hybrid-A vs Hybrid-B Evaluation Report
+================================================================================
+
+Payload sizes: 100 B, 1 KB, 10 KB
+
+================================================================================
+Hybrid-A and Hybrid-B — Encryption Time
+================================================================================
+
+Encryption Time Comparison Between Hybrid-A and Hybrid-B
+
+Payload size   Hybrid-A mean (ms)   Hybrid-A p95 (ms)   Hybrid-B mean (ms)   Hybrid-B p95 (ms)   Encryption speedup (B/A)
+100 B          0.218                0.718               0.396                0.720               1.82x
+1 KB           2.060                2.576               3.887                4.422               1.89x
+10 KB          19.869               20.694              37.981               39.893              1.91x
+
+================================================================================
+Hybrid-A and Hybrid-B — Decryption Time
+================================================================================
+
+Decryption Time Comparison Between Hybrid-A and Hybrid-B
+
+Payload size   Hybrid-A mean (ms)   Hybrid-A p95 (ms)   Hybrid-B mean (ms)   Hybrid-B p95 (ms)   Decryption speedup (B/A)
+100 B          0.365                0.948               0.828                1.501               2.27x
+1 KB           3.503                4.278               8.590                9.882               2.45x
+10 KB          34.191               35.871              86.479               93.881              2.53x
+
+================================================================================
+Latency and Throughput
+================================================================================
+
+Latency and Throughput Comparison Between Hybrid-A and Hybrid-B
+
+Payload size   Hybrid-A latency (ms/KB)   Hybrid-B latency (ms/KB)   Latency improvement (B/A)   Hybrid-A throughput (KB/s)   Hybrid-B throughput (KB/s)   Throughput improvement (A/B)
+100 B          2.180                     3.960                     1.82x lower                 458.71                      252.52                      1.82x higher
+1 KB           2.060                     3.887                     1.89x lower                 485.43                      257.26                      1.89x higher
+10 KB          1.986                     3.798                     1.91x lower                 503.30                      263.29                      1.91x higher
+
+================================================================================
+CPU and Peak Memory 
+================================================================================
+
+CPU, Memory Utilisation 
+
+Evaluation metric   Hybrid-A   Hybrid-B
+CPU usage (%)       97.80      99.94
+Peak memory (KB)    87,429     87,173
+RSS delta (KB)      20         0
+
+================================================================================
+Avalanche Effect and Diffusion Quality
+================================================================================
+
+Avalanche Effect and Diffusion Quality Comparison
+
+Hybrid configuration   Mean avalanche (%)   Standard deviation (%)   Minimum (%)   Maximum (%)   Hellinger distance   Bits compared   Ideal (%)
+Hybrid-A               50.07                0.32                     49.51         50.42          0.5055               49,824          50
+Hybrid-B               49.98                0.36                     49.45         50.54          0.5141               49,984          50
+
+

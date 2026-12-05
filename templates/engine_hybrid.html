@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureText — {{ page_title }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F6F2; --surface:#FFFFFF; --ink:#12181B; --ink-soft:#5B6570; --ink-faint:#8B948D;
+    --line:#DFE3DC; --accent:#0E4B44; --accent-dark:#0A2E2A; --accent-soft:#E4ECE8;
+    --panel:#0D1210;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;}
+  p{margin:0;}
+  a{color:inherit;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(24px,5vw,64px);background:var(--surface);border-bottom:1px solid var(--line);}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;}
+  .brand-mark{width:32px;height:32px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;}
+  .brand-name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px;}
+  .brand-tag{font-size:12px;color:var(--ink-faint);margin-left:8px;font-family:'JetBrains Mono',monospace;}
+  .nav-links{display:flex;align-items:center;gap:clamp(14px,2.5vw,28px);flex-wrap:wrap;}
+  .nav-links a{text-decoration:none;color:var(--ink-soft);font-weight:500;font-size:14.5px;padding-bottom:4px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s;}
+  .nav-links a:hover{color:var(--ink);border-color:var(--line);}
+  .nav-links a.active{color:var(--ink);border-color:var(--accent);font-weight:600;}
+
+  .console{display:grid;grid-template-columns:minmax(320px,36%) 1fr;min-height:calc(100vh - 66px);}
+
+  .console-intro{position:relative;color:#fff;padding:clamp(40px,6vw,72px) clamp(32px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg, rgba(9,14,13,0.86), rgba(9,14,13,0.78)),url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;background-color:var(--accent-dark);}
+  .intro-label{font-size:13.5px;color:#B7CFC9;font-weight:500;margin-bottom:18px;}
+  .console-intro h1{font-size:clamp(2.2rem,3.4vw,3rem);font-weight:600;letter-spacing:-0.01em;}
+  .console-intro .sub{font-family:'JetBrains Mono',monospace;font-size:13px;color:rgba(255,255,255,0.55);margin-top:10px;}
+  .console-intro p.desc{margin-top:22px;font-size:14.5px;line-height:1.7;color:rgba(255,255,255,0.75);max-width:42ch;}
+
+  .spec-list{margin-top:36px;border-top:1px solid rgba(255,255,255,0.18);}
+  .spec-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(255,255,255,0.18);font-size:13.5px;}
+  .spec-row span:first-child{color:rgba(255,255,255,0.55);}
+  .spec-row span:last-child{font-family:'JetBrains Mono',monospace;color:#fff;text-align:right;}
+
+  .console-panel{padding:clamp(36px,5vw,72px);}
+  .panel-head h2{font-size:clamp(1.5rem,2.2vw,1.9rem);font-weight:600;}
+  .panel-head p{margin-top:10px;color:var(--ink-soft);font-size:14.5px;max-width:62ch;line-height:1.6;}
+
+  form{margin-top:32px;max-width:680px;}
+  label{display:block;font-size:13.5px;font-weight:500;color:var(--ink-soft);margin-bottom:8px;}
+  input[type="text"]{width:100%;padding:14px 16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:'Inter',sans-serif;font-size:15px;transition:border-color .2s;}
+  input[type="text"]:focus{outline:none;border-color:var(--accent);}
+  input[type="text"]::placeholder{color:var(--ink-faint);}
+  .submit-btn{margin-top:18px;padding:13px 28px;background:var(--accent);color:#fff;border:none;font-family:'Inter',sans-serif;font-size:14.5px;font-weight:600;cursor:pointer;transition:background .2s;}
+  .submit-btn:hover{background:var(--accent-dark);}
+
+  .placeholder-panel{margin-top:44px;max-width:680px;border:1px dashed var(--line);padding:26px 28px;color:var(--ink-faint);font-size:14px;}
+
+  .metric-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px;max-width:1000px;}
+  .metric-card{padding:16px 18px;border:1px solid var(--line);background:var(--surface);}
+  .metric-card .k{font-size:11.5px;color:var(--ink-faint);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;}
+  .metric-card .v{font-size:1.4rem;font-weight:600;font-family:'Space Grotesk',sans-serif;margin-top:8px;color:var(--ink);}
+  .metric-card .u{font-size:12px;color:var(--ink-soft);margin-left:4px;font-family:'JetBrains Mono',monospace;}
+
+  .results{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px;max-width:1000px;}
+  .result-panel h3{font-size:13.5px;font-weight:600;color:var(--ink-soft);margin-bottom:10px;}
+  textarea{width:100%;height:280px;resize:none;padding:18px;border:1px solid var(--line);background:var(--panel);color:#C9D3CD;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.7;}
+
+  .ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;max-width:1000px;}
+  .ct-box{border:1px solid var(--line);background:var(--surface);padding:14px 16px;}
+  .ct-box h4{font-size:12.5px;font-weight:600;color:var(--ink-soft);margin:0 0 8px 0;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.05em;}
+  .ct-box pre{margin:0;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#39423D;background:var(--bg);padding:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-all;max-height:120px;}
+
+  #copyBtn{margin-top:22px;padding:12px 26px;background:transparent;color:var(--accent);border:1px solid var(--accent);font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,color .2s;}
+  #copyBtn:hover{background:var(--accent);color:#fff;}
+
+  @media (max-width:1100px){ .metric-strip{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:900px){
+    .console{grid-template-columns:1fr;}
+    .results,.ct-grid{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+  }
+</style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <a class="brand" href="{{ url_for('home') }}">
+      <span class="brand-mark">ST</span>
+      <span class="brand-name">SecureText</span>
+      <span class="brand-tag">{{ page_title }}</span>
+    </a>
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('hybrid_a_route') }}" class="{% if active == 'hybrid_a' %}active{% endif %}">Hybrid-A</a>
+      <a href="{{ url_for('hybrid_b_route') }}" class="{% if active == 'hybrid_b' %}active{% endif %}">Hybrid-B</a>
+    </div>
+  </nav>
+
+  <div class="console">
+    <div class="console-intro">
+      <div>
+        <div class="intro-label">{{ intro_label }}</div>
+        <h1>{{ page_title }}</h1>
+        <div class="sub">{{ page_sub }}</div>
+        <p class="desc">{{ description }}</p>
+      </div>
+      <div class="spec-list">
+        {% for k, v in specs %}
+        <div class="spec-row"><span>{{ k }}</span><span>{{ v }}</span></div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="console-panel">
+      <div class="panel-head">
+        <h2>Encrypt a message</h2>
+        <p>Runs all four ciphers in parallel over a quarter of the input each, then reports timing, memory, throughput, and hybrid end-to-end avalanche (ChaCha20 nonce stripped, measured at the bit level).</p>
+      </div>
+
+      <form action="{{ url_for(endpoint) }}" method="post">
+        <label for="inputText">Message</label>
+        <input name="data" type="text" id="inputText" placeholder="Type or paste the text you want to encrypt" required>
+        <button type="submit" class="submit-btn">Encrypt data</button>
+      </form>
+
+      {% if not (data or chacha_ciphertext or hdhl_ciphertext or ttea_ciphertext or speck_ciphertext or simon_ciphertext) %}
+      <div class="placeholder-panel">
+        Results will appear here once you encrypt a message — four component ciphertexts, the full hybrid JSON ciphertext, the decrypted output, and the seven benchmark metrics.
+      </div>
+      {% endif %}
+
+      {% if data %}
+      <div class="metric-strip">
+        <div class="metric-card"><div class="k">Encryption time</div><div class="v">{{ enc_time }}<span class="u">ms</span></div></div>
+        <div class="metric-card"><div class="k">Decryption time</div><div class="v">{{ dec_time }}<span class="u">ms</span></div></div>
+        <div class="metric-card"><div class="k">Throughput</div><div class="v">{{ throughput }}<span class="u">B/s</span></div></div>
+        <div class="metric-card"><div class="k">Hybrid avalanche</div><div class="v">{{ avalanche }}<span class="u">%</span></div></div>
+      </div>
+
+      <div class="results">
+        <div class="result-panel">
+          <h3>Result</h3>
+          <textarea id="outputText" readonly>
+Input Data: {{ data }}
+
+Ciphertext length: {{ ciphertext_len }} bytes
+
+Full hybrid ciphertext (JSON):
+{{ ciphertext_json }}
+
+Decrypted Data: {{ decrypted_data }}
+
+Seed Used: {{ seed }}
+SHA-256 fingerprint: {{ nonce }}
+          </textarea>
+        </div>
+        <div class="result-panel">
+          <h3>Performance</h3>
+          <textarea id="performanceMetrics" readonly>
+Key Generation Time: {{ key_gen_time }} ms
+Encryption Time: {{ enc_time }} ms
+Decryption Time: {{ dec_time }} ms
+
+Latency (ms/KB): {{ latency }}
+
+
+Memory Usage: {{ memory_usage }} KB
+CPU Usage: {{ total_cpu }} %
+
+Throughput: {{ throughput }} bytes/sec
+Hybrid Avalanche (bit-level): {{ avalanche }} %
+          </textarea>
+        </div>
+          <div class="metric-card"><div class="k">Split via</div><div class="v" style="font-size:1.1rem;">{{ split_mode or "local" }}</div></div>
+</div>
+      </div>
+
+      <div class="ct-grid">
+        <div class="ct-box">
+          <h4>ChaCha20 part</h4>
+          <pre>{{ chacha_ciphertext }}</pre>
+        </div>
+        {% if hdhl_ciphertext %}
+        <div class="ct-box">
+          <h4>HDHL part</h4>
+          <pre>{{ hdhl_ciphertext }}</pre>
+        </div>
+        {% endif %}
+        {% if ttea_ciphertext %}
+        <div class="ct-box">
+          <h4>TTEA part</h4>
+          <pre>{{ ttea_ciphertext }}</pre>
+        </div>
+        {% endif %}
+        <div class="ct-box">
+          <h4>SPECK part</h4>
+          <pre>{{ speck_ciphertext }}</pre>
+        </div>
+        <div class="ct-box">
+          <h4>SIMON part</h4>
+          <pre>{{ simon_ciphertext }}</pre>
+        </div>
+      </div>
+
+      <button id="copyBtn">Copy results</button>
+      {% endif %}
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('copyBtn')?.addEventListener('click', function () {
+      const outputText = document.getElementById('outputText');
+      if (outputText.value.trim()) {
+        navigator.clipboard.writeText(outputText.value.trim());
+        this.innerHTML = 'Copied';
+        setTimeout(() => { this.innerHTML = 'Copy results'; }, 2000);
+      }
+    });
+  </script>
+</body>
+</html>

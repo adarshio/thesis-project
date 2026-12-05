@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureText — Hybrid Encryption Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F6F2; --surface:#FFFFFF; --ink:#12181B; --ink-soft:#5B6570; --ink-faint:#8B948D;
+    --line:#DFE3DC; --accent:#0E4B44; --accent-dark:#0A2E2A; --accent-soft:#E4ECE8;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;}
+  p{margin:0;}
+  a{color:inherit;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  .topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(24px,5vw,64px);background:rgba(245,246,242,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;}
+  .brand-mark{width:32px;height:32px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;}
+  .brand-name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px;}
+  .brand-tag{font-size:12px;color:var(--ink-faint);margin-left:8px;font-family:'JetBrains Mono',monospace;}
+  .nav-links{display:flex;align-items:center;gap:clamp(14px,3vw,36px);}
+  .nav-links a{text-decoration:none;color:var(--ink-soft);font-weight:500;font-size:14.5px;padding-bottom:4px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s;}
+  .nav-links a:hover{color:var(--ink);border-color:var(--line);}
+  .nav-status{font-size:12px;color:var(--ink-faint);font-family:'JetBrains Mono',monospace;}
+
+  .hero{position:relative;min-height:70vh;display:flex;flex-direction:column;justify-content:center;padding:clamp(48px,8vw,64px) clamp(24px,6vw,72px);color:#fff;background:linear-gradient(180deg, rgba(9,14,13,0.88), rgba(9,14,13,0.74)),url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;background-color:var(--accent-dark);}
+  .hero-label{font-size:14px;color:#B7CFC9;margin-bottom:22px;font-weight:500;}
+  .hero h1{font-size:clamp(2.6rem,5.6vw,4.4rem);font-weight:600;line-height:1.06;letter-spacing:-0.02em;max-width:18ch;}
+  .hero p{margin-top:24px;font-size:clamp(1.02rem,1.4vw,1.2rem);color:rgba(255,255,255,0.76);max-width:640px;line-height:1.6;}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px;}
+  .ghost-btn{display:inline-block;padding:13px 26px;border:1px solid rgba(255,255,255,0.4);color:#fff;text-decoration:none;font-size:14.5px;font-weight:500;transition:background .2s,color .2s,border-color .2s;}
+  .ghost-btn:hover{background:#fff;color:var(--accent-dark);border-color:#fff;}
+
+  .engines{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);}
+  .engine-card{border-right:1px solid var(--line);display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--surface);transition:background .2s;}
+  .engine-card:last-child{border-right:none;}
+  .engine-card:hover{background:var(--accent-soft);}
+  .engine-photo{height:220px;position:relative;background-size:cover;background-position:center;}
+  .engine-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg, rgba(9,14,13,0.15), rgba(9,14,13,0.62));}
+  .engine-photo span.name{position:absolute;left:24px;bottom:18px;z-index:1;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.6rem;color:#fff;}
+  .engine-photo span.badge{position:absolute;top:18px;right:18px;z-index:1;padding:5px 12px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:600;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.04em;}
+  .engine-body{padding:26px 28px 32px;flex:1;display:flex;flex-direction:column;}
+  .engine-kind{font-size:12.5px;color:var(--ink-faint);margin-bottom:10px;font-family:'JetBrains Mono',monospace;}
+  .engine-body p{color:var(--ink-soft);font-size:14.5px;line-height:1.6;flex:1;}
+  .engine-specs{display:flex;gap:22px;margin:18px 0 4px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap;}
+  .engine-specs div span{display:block;}
+  .engine-specs .val{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--ink);}
+  .engine-specs .lbl{font-size:11.5px;color:var(--ink-faint);margin-top:2px;}
+  .engine-open{margin-top:20px;font-size:14px;font-weight:500;color:var(--accent);border-bottom:1px solid transparent;padding-bottom:2px;width:fit-content;}
+  .engine-card:hover .engine-open{border-color:var(--accent);}
+
+  .metrics{background:var(--accent-dark);color:#fff;padding:clamp(56px,9vw,100px) clamp(24px,6vw,72px);display:grid;grid-template-columns:minmax(260px,0.9fr) 1.6fr;gap:clamp(32px,5vw,80px);}
+  .metrics h2{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:600;max-width:14ch;}
+  .metrics-intro{color:rgba(255,255,255,0.7);margin-top:18px;font-size:15px;line-height:1.65;max-width:46ch;}
+  .metric-list{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid rgba(255,255,255,0.16);}
+  .metric-item{padding:22px 4px;border-bottom:1px solid rgba(255,255,255,0.16);}
+  .metric-item:nth-child(odd){padding-right:24px;border-right:1px solid rgba(255,255,255,0.16);}
+  .metric-item h4{font-size:15px;font-weight:600;font-family:'Space Grotesk',sans-serif;}
+  .metric-item p{font-size:13.5px;color:rgba(255,255,255,0.62);margin-top:8px;line-height:1.55;}
+
+  footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:32px clamp(24px,6vw,72px);border-top:1px solid var(--line);}
+  footer .brand{margin-bottom:0;}
+  footer .foot-links{display:flex;gap:28px;}
+  footer .foot-links a{font-size:13.5px;color:var(--ink-soft);text-decoration:none;}
+  footer .foot-links a:hover{color:var(--ink);}
+  footer .foot-note{font-size:12.5px;color:var(--ink-faint);}
+
+  @media (max-width:860px){
+    .engines{grid-template-columns:1fr;}
+    .engine-card{border-right:none;border-bottom:1px solid var(--line);}
+    .metrics{grid-template-columns:1fr;}
+    .metric-list{grid-template-columns:1fr;}
+    .metric-item:nth-child(odd){border-right:none;}
+    .nav-links{display:none;}
+  }
+</style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <a class="brand" href="{{ url_for('home') }}">
+      <span class="brand-mark">ST</span>
+      <span class="brand-name">SecureText</span>
+      <span class="brand-tag">hybrid console</span>
+    </a>
+    <div class="nav-links">
+      <a href="{{ url_for('hybrid_a_route') }}">Hybrid-A</a>
+      <a href="{{ url_for('hybrid_b_route') }}">Hybrid-B</a>
+    </div>
+    <span class="nav-status mono">2 engines online</span>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-label">4-way parallel hybrid encryption</div>
+    <h1>Encrypt once. Diffuse like a random function.</h1>
+    <p>Two 4-way hybrids, each running ChaCha20, SPECK, SIMON, and a fourth cipher in parallel over a quarter of the message. All block ciphers use CBC mode so a one-bit plaintext flip produces ~50 % end-to-end ciphertext change.</p>
+    <div class="hero-cta">
+      <a class="ghost-btn" href="{{ url_for('hybrid_a_route') }}">Open Hybrid-A →</a>
+      <a class="ghost-btn" href="{{ url_for('hybrid_b_route') }}">Open Hybrid-B →</a>
+    </div>
+  </section>
+
+  <section class="engines">
+    <a class="engine-card" href="{{ url_for('hybrid_a_route') }}">
+      <div class="engine-photo" style="background-image:url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1000&q=80');">
+        <span class="badge">Proposed</span>
+        <span class="name">Hybrid-A</span>
+      </div>
+      <div class="engine-body">
+        <div class="engine-kind">ChaCha20 + HDHL + SPECK + SIMON</div>
+        <p>Four ciphers, four parts, one round-trip. HDHL's arithmetic round function keeps encryption ~4.3× faster than TTEA at equal diffusion. Recommended for production.</p>
+        <div class="engine-specs">
+          <div><span class="val">4-way</span><span class="lbl">Split</span></div>
+          <div><span class="val">CBC</span><span class="lbl">Mode</span></div>
+          <div><span class="val">~469 KB/s</span><span class="lbl">Throughput (10 KB)</span></div>
+        </div>
+        <div class="engine-open">Open Hybrid-A →</div>
+      </div>
+    </a>
+
+    <a class="engine-card" href="{{ url_for('hybrid_b_route') }}">
+      <div class="engine-photo" style="background-image:url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80');">
+        <span class="badge">Baseline</span>
+        <span class="name">Hybrid-B</span>
+      </div>
+      <div class="engine-body">
+        <div class="engine-kind">ChaCha20 + TTEA + SPECK + SIMON</div>
+        <p>Same structure as Hybrid-A but with TTEA instead of HDHL. Used to compare the third component. TTEA's bit-serial permutation costs 4.3× more per block at the same diffusion.</p>
+        <div class="engine-specs">
+          <div><span class="val">4-way</span><span class="lbl">Split</span></div>
+          <div><span class="val">CBC</span><span class="lbl">Mode</span></div>
+          <div><span class="val">~110 KB/s</span><span class="lbl">Throughput (10 KB)</span></div>
+        </div>
+        <div class="engine-open">Open Hybrid-B →</div>
+      </div>
+    </a>
+  </section>
+
+  <section class="metrics">
+    <div>
+      <h2>What every run reports back</h2>
+      <p class="metrics-intro">Each engine encrypts and decrypts your input, then measures the same set of numbers so you can compare Hybrid-A and Hybrid-B on equal footing.</p>
+    </div>
+    <div class="metric-list">
+      <div class="metric-item">
+        <h4>Key generation &amp; timing</h4>
+        <p>Key generation, encryption, and decryption time in milliseconds for the full hybrid.</p>
+      </div>
+      <div class="metric-item">
+        <h4>Latency</h4>
+        <p>Latency per kilobyte useful for comparing lightweight ciphers.</p>
+      </div>
+      <div class="metric-item">
+        <h4>Memory &amp; CPU</h4>
+        <p>Peak memory footprint and CPU utilisation recorded during the run.</p>
+      </div>
+      <div class="metric-item">
+        <h4>Throughput &amp; avalanche</h4>
+        <p>Bytes processed per second, plus the hybrid end-to-end avalanche effect at the bit level.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <a class="brand" href="{{ url_for('home') }}">
+      <span class="brand-mark">ST</span>
+      <span class="brand-name" style="font-size:15px;">SecureText</span>
+    </a>
+    <div class="foot-links">
+      <a href="{{ url_for('hybrid_a_route') }}">Hybrid-A</a>
+      <a href="{{ url_for('hybrid_b_route') }}">Hybrid-B</a>
+    </div>
+    <span class="foot-note">Parallel hybrid encryption console</span>
+  </footer>
+
+</body>
+</html>
