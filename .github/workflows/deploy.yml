@@ -1,5 +1,5 @@
 
-name: Deploy Flask App to AWS Elastic Beanstalk
+name: Flask Web App CI/CD - AWS Elastic Beanstalk
 
 on:
   push:
@@ -8,30 +8,31 @@ on:
   workflow_dispatch:
 
 jobs:
-  deploy:
-    name: Deploy Flask Application
+
+  # ==========================================
+  # STAGE 1: BUILD
+  # ==========================================
+  build:
+    name: Build Flask Application
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Checkout GitHub repository
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      # 2. Configure Python
       - name: Configure Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      # 3. Install dependencies
       - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip
+
           if [ -f requirements.txt ]; then
             pip install -r requirements.txt
           fi
 
-      # 4. Create deployment ZIP
       - name: Create Deployment Package
         run: |
           zip -r flask-app.zip . \
@@ -45,7 +46,27 @@ jobs:
                ".env" \
                ".env.*"
 
-      # 5. Deploy to AWS Elastic Beanstalk
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: flask-deployment-package
+          path: flask-app.zip
+          retention-days: 1
+
+  # ==========================================
+  # STAGE 2: DEPLOY
+  # ==========================================
+  deploy:
+    name: Deploy to AWS Elastic Beanstalk
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Download Build Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: flask-deployment-package
+
       - name: Deploy to Elastic Beanstalk
         uses: einaregilsson/beanstalk-deploy@v22
         with:
