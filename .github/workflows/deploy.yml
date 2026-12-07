@@ -82,3 +82,4 @@ jobs:
           region: us-east-1
           deployment_package: flask-app.zip
           use_existing_version_if_available: false
+          wait_for_deployment: false
