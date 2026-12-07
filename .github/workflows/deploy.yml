@@ -9,9 +9,6 @@ on:
 
 jobs:
 
-  # ==========================================
-  # STAGE 1: BUILD
-  # ==========================================
   build:
     name: Build Flask Application
     runs-on: ubuntu-latest
@@ -53,9 +50,7 @@ jobs:
           path: flask-app.zip
           retention-days: 1
 
-  # ==========================================
-  # STAGE 2: DEPLOY
-  # ==========================================
+
   deploy:
     name: Deploy to AWS Elastic Beanstalk
     runs-on: ubuntu-latest
