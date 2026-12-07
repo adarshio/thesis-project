@@ -13,14 +13,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # 1. Checkout GitHub repository
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      # 2. Configure Python
       - name: Configure Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
+      # 3. Install dependencies
       - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip
@@ -28,6 +31,7 @@ jobs:
             pip install -r requirements.txt
           fi
 
+      # 4. Create deployment ZIP
       - name: Create Deployment Package
         run: |
           zip -r flask-app.zip . \
@@ -37,31 +41,23 @@ jobs:
                "*.pyc" \
                ".venv/*" \
                "venv/*" \
-               "flask-app.zip"
+               "flask-app.zip" \
+               ".env" \
+               ".env.*"
 
-      # - name: Configure AWS Credentials
-      #   uses: aws-actions/configure-aws-credentials@v4
-      #   with:
-      #     aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-      #     aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-      #     aws-region: us-east-1
-
-
-      - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
-          aws-region: us-east-1
-
-
+      # 5. Deploy to AWS Elastic Beanstalk
       - name: Deploy to Elastic Beanstalk
         uses: einaregilsson/beanstalk-deploy@v22
         with:
+          aws_access_key: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws_secret_key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws_session_token: ${{ secrets.AWS_SESSION_TOKEN }}
+
           application_name: eb-flask-x24220591
           environment_name: Eb-flask-x24220591-env-1
+
           version_label: flask-${{ github.run_number }}-${{ github.sha }}
+
           region: us-east-1
           deployment_package: flask-app.zip
           use_existing_version_if_available: false
