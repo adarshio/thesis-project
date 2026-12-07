@@ -15,7 +15,10 @@ from hybrid_a import ParallelHybridCipher as HybridA
 from hybrid_b import ParallelHybridCipher as HybridB
 
 
-app = Flask(__name__)
+application = Flask(__name__)
+
+app = application
+
 CPU_POWER_WATTS = 15
 LAMBDA_SPLIT_URL = "https://tsrdxldqruy77mp57zaaw2f7vy0apdhb.lambda-url.us-east-1.on.aws/"
 
