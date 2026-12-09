@@ -1,7 +1,7 @@
 ==================================================================================
 SecureText — Full Metrics Report
-Generated: 2026-12-09T09:33:54
-Payload sizes: [100, 1000, 10000] B
+Generated: 2026-12-09T23:14:07
+Payload sizes: [100, 1000, 10000] B (simulated IoT sensor CSV, seed=42)
 ==================================================================================
 
 ==================================================================================
@@ -10,21 +10,21 @@ Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON)
 
 [1,2,3] Encryption / Decryption Time, Latency, Throughput
     size   enc(ms)       p95   dec(ms)       p95  lat(ms/KB)   tp(KB/s)
-     100    0.218    0.718    0.365    0.948      2.180    458.71
-    1000    2.060    2.576    3.503    4.278      2.060    485.43
-   10000   19.869   20.694   34.191   35.871      1.986    503.30
+     100    0.536    1.235    0.971    1.545      5.490    182.17
+    1000    2.400    3.369    6.219    7.631      2.458    406.85
+   10000   20.237   21.308   59.453   64.845      2.072    482.57
 
-[4] CPU / Memory (10 KB payload)
+[4] CPU / Memory
     size    CPU(%)    RSS_d(KB)     peak(KB)
-     100    86.20        64.0      8398.0
-    1000   100.27         4.0     17063.0
-   10000    99.48         8.0     88581.0
+     100    86.49        64.0      8438.0
+    1000    98.34         0.0     15487.0
+   10000    99.58         0.0     88517.0
 
-[5,6] Hybrid end-to-end avalanche / diffusion (n=49824 bits)
-  mean       : 50.07%
-  stdev      : 0.32%
-  range      : [49.51%, 50.42%]
-  Hellinger  : 0.5055
+[5,6] Hybrid end-to-end avalanche / diffusion (n=33408 bits)
+  mean       : 50.00%
+  stdev      : 0.28%
+  range      : [49.43%, 50.73%]
+  Hellinger  : 0.4750
 
 ==================================================================================
 Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON)
@@ -32,17 +32,18 @@ Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON)
 
 [1,2,3] Encryption / Decryption Time, Latency, Throughput
     size   enc(ms)       p95   dec(ms)       p95  lat(ms/KB)   tp(KB/s)
-     100    0.396    0.720    0.828    1.501      3.960    252.52
-    1000    3.887    4.422    8.590    9.882      3.887    257.26
-   10000   37.981   39.893   86.479   93.881      3.798    263.29
+     100    1.240    1.676    1.170    1.558     12.702     78.73
+    1000    9.152   10.119    9.500   10.370      9.372    106.70
+   10000   88.101   93.492   84.942   87.241      9.022    110.85
 
-[4]     size    CPU(%)    RSS_d(KB)     peak(KB)
-         100    93.54         0.0      8979.0
-        1000    99.15         0.0     14487.0
-       10000    99.87         0.0     87333.0
+[4] CPU / Memory
+    size    CPU(%)    RSS_d(KB)     peak(KB)
+     100    99.55         0.0      8664.0
+    1000    99.46         0.0     14487.0
+   10000    99.81         0.0     87661.0
 
-[5,6] Hybrid end-to-end avalanche / diffusion (n=49984 bits)
-  mean       : 49.98%
-  stdev      : 0.36%
-  range      : [49.45%, 50.54%]
-  Hellinger  : 0.5141
+[5,6] Hybrid end-to-end avalanche / diffusion (n=33536 bits)
+  mean       : 50.05%
+  stdev      : 0.21%
+  range      : [49.67%, 50.42%]
+  Hellinger  : 0.4579
