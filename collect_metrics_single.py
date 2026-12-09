@@ -32,6 +32,47 @@ ITERS_DEFAULT = 15
 AVALANCHE_TRIALS_DEFAULT = 40
 
 
+# ------------------------------------------------------------------
+# Simulated IoT sensor payloads (identical generator to collect_metrics.py)
+# ------------------------------------------------------------------
+import random as _random
+
+SENSOR_SEED = 42  # fixed seed so every run uses identical payloads
+
+
+def generate_sensor_payload(size: int, seed: int = SENSOR_SEED) -> str:
+    """
+    Build a simulated IoT telemetry payload of exactly `size` bytes (ASCII).
+
+    Each line is one sensor reading in CSV form:
+        device_id,timestamp,temperature_C,humidity_pct,pressure_hPa
+    e.g.
+        dev-03,2026-12-09T10:00:05Z,21.47,48.20,1013.25
+    Readings follow small random walks so values look like real telemetry.
+    The text is cut (or padded with readings) to exactly `size` bytes.
+    """
+    rng = _random.Random(seed)
+    lines, total = [], 0
+    temp, hum, pres = 21.0, 50.0, 1013.0
+    t = 0
+    while total < size:
+        temp = min(40.0, max(-10.0, temp + rng.uniform(-0.3, 0.3)))
+        hum = min(100.0, max(0.0, hum + rng.uniform(-1.0, 1.0)))
+        pres = min(1050.0, max(950.0, pres + rng.uniform(-0.5, 0.5)))
+        dev = rng.randint(1, 8)
+        line = (f"dev-{dev:02d},2026-12-09T10:{t // 60:02d}:{t % 60:02d}Z,"
+                f"{temp:.2f},{hum:.2f},{pres:.2f}\n")
+        lines.append(line)
+        total += len(line)
+        t += 5
+    return "".join(lines)[:size]
+
+
+def sensor_bytes(size: int) -> bytes:
+    return generate_sensor_payload(size).encode("ascii")
+
+
+
 def pkcs7_pad(data: bytes, block_size: int = 16) -> bytes:
     pad_len = block_size - (len(data) % block_size)
     return data + bytes([pad_len]) * pad_len
@@ -171,7 +212,7 @@ def percentile95(values):
 def bench_timing(factory, sizes, iterations, warmup):
     results = {}
     for size in sizes:
-        plaintext = b"A" * size
+        plaintext = sensor_bytes(size)
         cipher = factory()
         try:
             for _ in range(warmup):
@@ -216,7 +257,7 @@ def bench_cpu_memory(factory, sizes, iterations=8):
     process = psutil.Process(os.getpid())
     results = {}
     for size in sizes:
-        plaintext = b"A" * size
+        plaintext = sensor_bytes(size)
         cipher = factory()
         try:
             for _ in range(2):
@@ -259,14 +300,15 @@ def avalanche_encryptor(name, factory):
 
 
 def bench_avalanche(name, factory, trials, plain_size=360):
-    plaintext = os.urandom(plain_size)
+    plaintext = sensor_bytes(plain_size)
     cipher, encrypt_fn = avalanche_encryptor(name, factory)
     flips_pct = []
     bit_counts = []
     try:
         for i in range(trials):
-            bit_index = (i * 7 + 3) % (len(plaintext) * 8)
-            byte_index, bit_offset = divmod(bit_index, 8)
+            # flip positions spread evenly across the whole payload
+            byte_index = (i * len(plaintext)) // trials
+            bit_offset = i % 8
             changed = bytearray(plaintext)
             changed[byte_index] ^= 1 << bit_offset
             c1 = encrypt_fn(plaintext)
@@ -301,7 +343,7 @@ def write_outputs(results, sizes, outdir):
         "=" * 82,
         "SecureText — Single-Cipher Metrics Report",
         f"Generated: {time.strftime('%Y-%m-%dT%H:%M:%S')}",
-        f"Payload sizes: {sizes} B",
+        f"Payload sizes: {sizes} B (simulated IoT sensor CSV, seed={SENSOR_SEED})",
         "=" * 82,
     ]
     csv_rows = [["metric_group", "cipher", "size_or_cipher", "key", "value", "unit"]]

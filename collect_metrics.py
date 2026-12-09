@@ -35,6 +35,42 @@ from Crypto.Cipher import ChaCha20
 
 
 
+
+# ============================================================
+# Simulated IoT sensor payloads
+# ============================================================
+import random as _random
+
+SENSOR_SEED = 42  # fixed seed so every run uses identical payloads
+
+
+def generate_sensor_payload(size: int, seed: int = SENSOR_SEED) -> str:
+    """
+    Build a simulated IoT telemetry payload of exactly `size` bytes (ASCII).
+
+    Each line is one sensor reading in CSV form:
+        device_id,timestamp,temperature_C,humidity_pct,pressure_hPa
+    e.g.
+        dev-03,2026-12-09T10:00:05Z,21.47,48.20,1013.25
+    Readings follow small random walks so values look like real telemetry.
+    The text is cut (or padded with readings) to exactly `size` bytes.
+    """
+    rng = _random.Random(seed)
+    lines, total = [], 0
+    temp, hum, pres = 21.0, 50.0, 1013.0
+    t = 0
+    while total < size:
+        temp = min(40.0, max(-10.0, temp + rng.uniform(-0.3, 0.3)))
+        hum = min(100.0, max(0.0, hum + rng.uniform(-1.0, 1.0)))
+        pres = min(1050.0, max(950.0, pres + rng.uniform(-0.5, 0.5)))
+        dev = rng.randint(1, 8)
+        line = (f"dev-{dev:02d},2026-12-09T10:{t // 60:02d}:{t % 60:02d}Z,"
+                f"{temp:.2f},{hum:.2f},{pres:.2f}\n")
+        lines.append(line)
+        total += len(line)
+        t += 5
+    return "".join(lines)[:size]
+
 # ============================================================
 # Factories
 # ============================================================
@@ -120,7 +156,7 @@ def safe_close(c):
 def bench_timing(factory, sizes, n_iter, warmup=2):
     out = {}
     for size in sizes:
-        text = "A" * size
+        text = generate_sensor_payload(size)
         c = factory()
         try:
             for _ in range(warmup):
@@ -152,7 +188,7 @@ def bench_cpu_mem(factory, sizes, n_iter=8):
     proc = psutil.Process(os.getpid())
     out = {}
     for size in sizes:
-        text = "A" * size
+        text = generate_sensor_payload(size)
         c = factory()
         try:
             for _ in range(2):
@@ -180,7 +216,7 @@ def bench_cpu_mem(factory, sizes, n_iter=8):
 def bench_network(factory, sizes):
     out = {}
     for size in sizes:
-        text = "A" * size
+        text = generate_sensor_payload(size)
         c = factory()
         try:
             payload = c.encrypt(text)
@@ -225,16 +261,19 @@ def bench_network(factory, sizes):
 
 
 def bench_avalanche_hybrid(factory, trials, plain_size=4096):
-    plain_raw = os.urandom(plain_size)
-    plain_str = plain_raw.decode("latin-1")
+    plain_str = generate_sensor_payload(plain_size)
+    plain_raw = plain_str.encode("ascii")
     c = factory()
     try:
         flips = []
         for i in range(trials):
-            bit = (i * 37 + 5) % (len(plain_raw) * 8)
-            bi, bo = divmod(bit, 8)
+            # Flip one of the 7 low bits of a byte (keeps the text ASCII, so the
+            # flipped plaintext has the same length), with flip positions spread
+            # evenly across the WHOLE payload so all four segments are tested.
+            bi = (i * len(plain_raw)) // trials
+            bo = i % 7
             m = bytearray(plain_raw); m[bi] ^= (1 << bo)
-            ms = bytes(m).decode("latin-1")
+            ms = bytes(m).decode("ascii")
             c1 = flatten_hybrid_no_nonce(c.encrypt(plain_str))
             c2 = flatten_hybrid_no_nonce(c.encrypt(ms))
             d, n = bit_hamming(c1, c2)
@@ -279,7 +318,7 @@ def bench_avalanche_component(encrypt_fn, plain: bytes, trials, strip_nonce: int
 
 
 def bench_avalanche_components(trials):
-    plain = ("The quick brown fox jumps over the lazy dog. " * 8).encode()
+    plain = generate_sensor_payload(360).encode("ascii")
     results = {}
 
     # ChaCha20
@@ -426,7 +465,7 @@ def write_report(report, per_comp, path, sizes, trials):
         w("=" * 82)
         w("SecureText — Full Metrics Report")
         w(f"Generated: {datetime.now().isoformat(timespec='seconds')}")
-        w(f"Payload sizes: {sizes} B")
+        w(f"Payload sizes: {sizes} B (simulated IoT sensor CSV, seed={SENSOR_SEED})")
         w("=" * 82)
 
         for label, cfg in report.items():
