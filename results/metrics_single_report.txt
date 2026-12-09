@@ -1,8 +1,8 @@
 ================================================================================
-SecureText — Individual Cipher Benchmark Report
+SecureText — single-cipher evaluation Report
 ================================================================================
 
-Payload sizes: 100 B, 1 KB, 10 KB
+Payload sizes: 100B, 1000B , 10000B
 
 ================================================================================
 1. ENCRYPTION AND DECRYPTION TIME

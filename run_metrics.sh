@@ -1,3 +1,14 @@
+#!/usr/bin/env bash
+# run_metrics.sh — one-shot metrics collection for SecureText hybrids.
+#
+# Usage:
+#   ./run_metrics.sh                 # default: 3 sizes, 40 trials
+#   ./run_metrics.sh --trials 200    # more accurate Hellinger
+#   ./run_metrics.sh --sizes 100 5000 50000 --trials 100
+#
+# Prerequisites:
+#   - Python 3.8+
+#   - pip install -r requirements.txt
 
 set -euo pipefail
 

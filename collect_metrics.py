@@ -1,4 +1,14 @@
 
+
+
+# collect_metrics.py
+"""
+Collect all 7 metric groups for SecureText hybrids (Hybrid-A, Hybrid-B only).
+
+Outputs:
+  results/metrics.csv
+  results/metrics_report.txt
+"""
 import os
 import sys
 import json
@@ -23,10 +33,11 @@ from simon import SimonCipher
 from Crypto.Cipher import ChaCha20
 
 
-CPU_POWER_WATTS = 15
 
 
-
+# ============================================================
+# Factories
+# ============================================================
 def make_hybrid_a():
     return HybridA(os.urandom(32), os.urandom(16), os.urandom(16), os.urandom(16))
 
@@ -39,6 +50,10 @@ CONFIGS = [
     ("Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON)", make_hybrid_b),
 ]
 
+
+# ============================================================
+# Helpers
+# ============================================================
 def log(msg):
     print(msg, file=sys.stderr, flush=True)
 
@@ -91,11 +106,6 @@ def flatten_hybrid_no_nonce(ct: bytes, nonce_len: int = 12) -> bytes:
     return b"".join(parts)
 
 
-def energy_mj_per_kb(time_ms: float, size_bytes: int) -> float:
-    if size_bytes <= 0:
-        return 0.0
-    return (CPU_POWER_WATTS * (time_ms / 1000.0) * 1000.0) / (size_bytes / 1024.0)
-
 
 def safe_close(c):
     try:
@@ -104,6 +114,9 @@ def safe_close(c):
         pass
 
 
+# ============================================================
+# Benchmarks
+# ============================================================
 def bench_timing(factory, sizes, n_iter, warmup=2):
     out = {}
     for size in sizes:
@@ -129,7 +142,6 @@ def bench_timing(factory, sizes, n_iter, warmup=2):
                 "dec_p95_ms":  statistics.quantiles(dec, n=20)[-1] if len(dec) >= 20 else max(dec),
                 "latency_ms_per_kb": em / kb,
                 "throughput_kb_per_s": kb / (em / 1e3),
-                "energy_mj_per_kb": energy_mj_per_kb(em, size),
             }
         finally:
             safe_close(c)
@@ -310,7 +322,9 @@ def bench_avalanche_components(trials):
     return results
 
 
-
+# ============================================================
+# Master runner — with per-phase error handling
+# ============================================================
 def run_all(sizes, trials, iters, hybrid_size):
     report = {}
     for label, factory in CONFIGS:
@@ -336,16 +350,14 @@ def run_all(sizes, trials, iters, hybrid_size):
             cfg["cpu_mem"] = {}
 
         try:
-            log("     [5]   network usage ...")
             cfg["network"] = bench_network(factory, sizes)
-            log(f"         OK ({len(cfg['network'])} sizes)")
         except Exception:
             log("         FAILED:")
             traceback.print_exc()
             cfg["network"] = {}
 
         try:
-            log(f"     [6-7] hybrid avalanche / diffusion ({trials} trials) ...")
+            log("     [5-6] hybrid avalanche / diffusion ...")
             cfg["avalanche_hybrid"] = bench_avalanche_hybrid(
                 factory, trials, plain_size=hybrid_size,
             )
@@ -357,10 +369,8 @@ def run_all(sizes, trials, iters, hybrid_size):
 
         report[label] = cfg
 
-    log("\n>>> per-component avalanche ...")
     try:
         per_comp = bench_avalanche_components(trials)
-        log("    OK")
     except Exception:
         log("    FAILED:")
         traceback.print_exc()
@@ -369,7 +379,9 @@ def run_all(sizes, trials, iters, hybrid_size):
     return report, per_comp
 
 
-
+# ============================================================
+# Writers
+# ============================================================
 def write_csv(report, per_comp, path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as f:
@@ -380,7 +392,7 @@ def write_csv(report, per_comp, path):
                     ("enc_mean_ms", "ms"), ("enc_p95_ms", "ms"),
                     ("enc_stdev_ms", "ms"), ("dec_mean_ms", "ms"),
                     ("dec_p95_ms", "ms"), ("latency_ms_per_kb", "ms/KB"),
-                    ("throughput_kb_per_s", "KB/s"), ("energy_mj_per_kb", "mJ/KB"),
+                    ("throughput_kb_per_s", "KB/s"),
                 ]:
                     f.write(f"timing,{label},{size},{k},{r[k]:.4f},{unit}\n")
             for size, r in cfg.get("cpu_mem", {}).items():
@@ -414,7 +426,7 @@ def write_report(report, per_comp, path, sizes, trials):
         w("=" * 82)
         w("SecureText — Full Metrics Report")
         w(f"Generated: {datetime.now().isoformat(timespec='seconds')}")
-        w(f"Payload sizes: {sizes} B   |   Trials: {trials}")
+        w(f"Payload sizes: {sizes} B")
         w("=" * 82)
 
         for label, cfg in report.items():
@@ -425,13 +437,12 @@ def write_report(report, per_comp, path, sizes, trials):
             if cfg.get("timing"):
                 w("\n[1,2,3] Encryption / Decryption Time, Latency, Throughput")
                 w(f"  {'size':>6} {'enc(ms)':>9} {'p95':>9} {'dec(ms)':>9} {'p95':>9} "
-                  f"{'lat(ms/KB)':>11} {'tp(KB/s)':>10} {'energy(mJ/KB)':>13}")
+                  f"{'lat(ms/KB)':>11} {'tp(KB/s)':>10}")
                 for s, r in cfg["timing"].items():
                     w(f"  {s:>6} {r['enc_mean_ms']:>8.3f} {r['enc_p95_ms']:>8.3f} "
                       f"{r['dec_mean_ms']:>8.3f} {r['dec_p95_ms']:>8.3f} "
                       f"{r['latency_ms_per_kb']:>10.3f} "
-                      f"{r['throughput_kb_per_s']:>9.2f} "
-                      f"{r['energy_mj_per_kb']:>12.4f}")
+                      f"{r['throughput_kb_per_s']:>9.2f}")
 
             if cfg.get("cpu_mem"):
                 w("\n[4] CPU / Memory")
@@ -440,36 +451,20 @@ def write_report(report, per_comp, path, sizes, trials):
                     w(f"  {s:>6} {r['cpu_pct']:>8.2f} {r['rss_delta_kb']:>11.1f} "
                       f"{r['peak_kb']:>11.1f}")
 
-            if cfg.get("network"):
-                w("\n[5] Network Usage (loopback socket)")
-                w(f"  {'size':>6} {'sent(B)':>10} {'recv(B)':>10} {'expansion':>10} {'echo':>6}")
-                for s, r in cfg["network"].items():
-                    w(f"  {s:>6} {r['sent_bytes']:>10} {r['recv_bytes']:>10} "
-                      f"{r['expansion_ratio']:>9.2f}x "
-                      f"{'OK' if r['echo_ok'] else 'FAIL':>6}")
-
             if cfg.get("avalanche_hybrid"):
                 av = cfg["avalanche_hybrid"]
-                w(f"\n[6,7] Hybrid end-to-end avalanche / diffusion "
-                  f"(n={av['n_bits']} bits, {av['trials']} trials)")
+                w(f"\n[5,6] Hybrid end-to-end avalanche / diffusion "
+                  f"(n={av['n_bits']} bits)")
                 w(f"  mean       : {av['mean_pct']:.2f}%")
                 w(f"  stdev      : {av['stdev_pct']:.2f}%")
                 w(f"  range      : [{av['min_pct']:.2f}%, {av['max_pct']:.2f}%]")
                 w(f"  Hellinger  : {av['hellinger']:.4f}")
 
-        if per_comp:
-            w("\n" + "=" * 82)
-            w("Per-component avalanche / diffusion (360 B plaintext)")
-            w("=" * 82)
-            w(f"  {'cipher':>10} {'mean(%)':>9} {'stdev':>8} {'range':>18} "
-              f"{'Hellinger':>11} {'n_bits':>9}")
-            for name, r in per_comp.items():
-                rng = f"[{r['min_pct']:.1f}, {r['max_pct']:.1f}]"
-                w(f"  {name:>10} {r['mean_pct']:>8.2f} {r['stdev_pct']:>8.2f} "
-                  f"{rng:>18} {r['hellinger']:>11.4f} {r['n_bits']:>9}")
 
 
-
+# ============================================================
+# CLI
+# ============================================================
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sizes", nargs="+", type=int, default=[100, 1000, 10000])
@@ -481,7 +476,7 @@ def main():
 
     log("=" * 82)
     log("SecureText — metrics collection")
-    log(f"sizes={args.sizes}  trials={args.trials}  iters={args.iters}")
+    log(f"sizes={args.sizes}")
     log("=" * 82)
 
     try:
