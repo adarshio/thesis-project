@@ -1,37 +1,37 @@
 metric_group,config,size_or_cipher,key,value,unit
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,enc_mean_ms,0.5335,ms
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,enc_p95_ms,1.1321,ms
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,enc_stdev_ms,0.2511,ms
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,dec_mean_ms,0.8092,ms
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,dec_p95_ms,1.2827,ms
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,latency_ms_per_kb,5.4627,ms/KB
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,throughput_kb_per_s,183.0610,KB/s
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,energy_mj_per_kb,81.9399,mJ/KB
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),1000,enc_mean_ms,2.4198,ms
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),1000,enc_p95_ms,2.8322,ms
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),1000,enc_stdev_ms,0.2736,ms
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),1000,dec_mean_ms,6.2077,ms
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),1000,dec_p95_ms,6.9363,ms
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),1000,latency_ms_per_kb,2.4779,ms/KB
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),1000,throughput_kb_per_s,403.5717,KB/s
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),1000,energy_mj_per_kb,37.1681,mJ/KB
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,enc_mean_ms,20.1485,ms
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,enc_p95_ms,21.5498,ms
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,enc_stdev_ms,0.6326,ms
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,dec_mean_ms,58.5355,ms
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,dec_p95_ms,62.2717,ms
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,latency_ms_per_kb,2.0632,ms/KB
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,throughput_kb_per_s,484.6818,KB/s
-timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,energy_mj_per_kb,30.9481,mJ/KB
-cpu_mem,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,cpu_pct,74.4671,%
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,enc_mean_ms,0.4842,ms
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,enc_p95_ms,1.1836,ms
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,enc_stdev_ms,0.2350,ms
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,dec_mean_ms,0.9596,ms
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,dec_p95_ms,2.0075,ms
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,latency_ms_per_kb,4.9581,ms/KB
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,throughput_kb_per_s,201.6915,KB/s
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,energy_mj_per_kb,74.3710,mJ/KB
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),1000,enc_mean_ms,2.3155,ms
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),1000,enc_p95_ms,2.8561,ms
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),1000,enc_stdev_ms,0.2859,ms
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),1000,dec_mean_ms,6.2947,ms
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),1000,dec_p95_ms,6.8008,ms
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),1000,latency_ms_per_kb,2.3711,ms/KB
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),1000,throughput_kb_per_s,421.7480,KB/s
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),1000,energy_mj_per_kb,35.5663,mJ/KB
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,enc_mean_ms,20.8313,ms
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,enc_p95_ms,29.0418,ms
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,enc_stdev_ms,2.3065,ms
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,dec_mean_ms,60.4655,ms
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,dec_p95_ms,81.5909,ms
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,latency_ms_per_kb,2.1331,ms/KB
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,throughput_kb_per_s,468.7961,KB/s
+timing,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,energy_mj_per_kb,31.9969,mJ/KB
+cpu_mem,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,cpu_pct,103.8533,%
 cpu_mem,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,rss_delta_kb,64.0000,KB
-cpu_mem,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,peak_kb,8080.0000,KB
-cpu_mem,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),1000,cpu_pct,98.8761,%
-cpu_mem,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),1000,rss_delta_kb,0.0000,KB
-cpu_mem,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),1000,peak_kb,16015.0000,KB
-cpu_mem,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,cpu_pct,99.4343,%
+cpu_mem,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,peak_kb,8442.0000,KB
+cpu_mem,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),1000,cpu_pct,96.8779,%
+cpu_mem,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),1000,rss_delta_kb,4.0000,KB
+cpu_mem,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),1000,peak_kb,16463.0000,KB
+cpu_mem,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,cpu_pct,99.9713,%
 cpu_mem,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,rss_delta_kb,8.0000,KB
-cpu_mem,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,peak_kb,87621.0000,KB
+cpu_mem,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,peak_kb,88053.0000,KB
 network,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,sent_bytes,398.0000,B
 network,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,recv_bytes,398.0000,B
 network,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),100,expansion_ratio,3.9800,x
@@ -44,44 +44,44 @@ network,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,sent_bytes,20212.0000,B
 network,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,recv_bytes,20212.0000,B
 network,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,expansion_ratio,2.0212,x
 network,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),10000,echo_ok,1,bool
-avalanche_hybrid,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),- ,mean_pct,50.0341,%
-avalanche_hybrid,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),- ,stdev_pct,0.2612,%
-avalanche_hybrid,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),- ,min_pct,49.4658,%
-avalanche_hybrid,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),- ,max_pct,50.6374,%
-avalanche_hybrid,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),- ,hellinger,0.5141,0-1
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),100,enc_mean_ms,1.3106,ms
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),100,enc_p95_ms,1.8846,ms
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),100,enc_stdev_ms,0.2926,ms
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),100,dec_mean_ms,1.1510,ms
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),100,dec_p95_ms,1.6726,ms
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),100,latency_ms_per_kb,13.4210,ms/KB
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),100,throughput_kb_per_s,74.5103,KB/s
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),100,energy_mj_per_kb,201.3144,mJ/KB
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),1000,enc_mean_ms,9.0714,ms
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),1000,enc_p95_ms,9.4406,ms
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),1000,enc_stdev_ms,0.3092,ms
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),1000,dec_mean_ms,8.8308,ms
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),1000,dec_p95_ms,9.9564,ms
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),1000,latency_ms_per_kb,9.2891,ms/KB
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),1000,throughput_kb_per_s,107.6533,KB/s
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),1000,energy_mj_per_kb,139.3361,mJ/KB
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,enc_mean_ms,86.1222,ms
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,enc_p95_ms,88.6160,ms
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,enc_stdev_ms,1.2580,ms
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,dec_mean_ms,85.6064,ms
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,dec_p95_ms,90.9715,ms
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,latency_ms_per_kb,8.8189,ms/KB
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,throughput_kb_per_s,113.3927,KB/s
-timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,energy_mj_per_kb,132.2837,mJ/KB
-cpu_mem,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),100,cpu_pct,98.2468,%
+avalanche_hybrid,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),- ,mean_pct,49.9690,%
+avalanche_hybrid,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),- ,stdev_pct,0.1919,%
+avalanche_hybrid,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),- ,min_pct,49.5306,%
+avalanche_hybrid,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),- ,max_pct,50.3399,%
+avalanche_hybrid,Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON),- ,hellinger,0.4974,0-1
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),100,enc_mean_ms,1.3044,ms
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),100,enc_p95_ms,2.0076,ms
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),100,enc_stdev_ms,0.2960,ms
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),100,dec_mean_ms,1.2510,ms
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),100,dec_p95_ms,2.0928,ms
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),100,latency_ms_per_kb,13.3569,ms/KB
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),100,throughput_kb_per_s,74.8679,KB/s
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),100,energy_mj_per_kb,200.3528,mJ/KB
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),1000,enc_mean_ms,9.1339,ms
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),1000,enc_p95_ms,9.9020,ms
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),1000,enc_stdev_ms,0.4511,ms
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),1000,dec_mean_ms,9.2001,ms
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),1000,dec_p95_ms,10.2079,ms
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),1000,latency_ms_per_kb,9.3531,ms/KB
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),1000,throughput_kb_per_s,106.9168,KB/s
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),1000,energy_mj_per_kb,140.2960,mJ/KB
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,enc_mean_ms,86.6269,ms
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,enc_p95_ms,88.3687,ms
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,enc_stdev_ms,1.0739,ms
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,dec_mean_ms,85.3846,ms
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,dec_p95_ms,89.2990,ms
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,latency_ms_per_kb,8.8706,ms/KB
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,throughput_kb_per_s,112.7320,KB/s
+timing,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,energy_mj_per_kb,133.0589,mJ/KB
+cpu_mem,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),100,cpu_pct,99.9410,%
 cpu_mem,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),100,rss_delta_kb,0.0000,KB
 cpu_mem,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),100,peak_kb,8600.0000,KB
-cpu_mem,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),1000,cpu_pct,99.4612,%
+cpu_mem,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),1000,cpu_pct,99.5423,%
 cpu_mem,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),1000,rss_delta_kb,0.0000,KB
 cpu_mem,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),1000,peak_kb,14487.0000,KB
-cpu_mem,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,cpu_pct,99.7021,%
+cpu_mem,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,cpu_pct,99.7533,%
 cpu_mem,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,rss_delta_kb,0.0000,KB
-cpu_mem,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,peak_kb,88261.0000,KB
+cpu_mem,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,peak_kb,87205.0000,KB
 network,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),100,sent_bytes,414.0000,B
 network,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),100,recv_bytes,414.0000,B
 network,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),100,expansion_ratio,4.1400,x
@@ -94,33 +94,33 @@ network,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,sent_bytes,20244.0000,B
 network,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,recv_bytes,20244.0000,B
 network,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,expansion_ratio,2.0244,x
 network,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),10000,echo_ok,1,bool
-avalanche_hybrid,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),- ,mean_pct,49.9246,%
-avalanche_hybrid,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),- ,stdev_pct,0.1956,%
-avalanche_hybrid,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),- ,min_pct,49.5100,%
-avalanche_hybrid,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),- ,max_pct,50.3533,%
-avalanche_hybrid,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),- ,hellinger,0.5002,0-1
-avalanche_component,-,ChaCha20,mean_pct,49.9644,%
-avalanche_component,-,ChaCha20,stdev_pct,0.9728,%
-avalanche_component,-,ChaCha20,min_pct,47.8819,%
-avalanche_component,-,ChaCha20,max_pct,52.2569,%
-avalanche_component,-,ChaCha20,hellinger,0.3163,0-1
-avalanche_component,-,SPECK,mean_pct,2.1357,%
-avalanche_component,-,SPECK,stdev_pct,0.1904,%
-avalanche_component,-,SPECK,min_pct,1.7663,%
-avalanche_component,-,SPECK,max_pct,2.5476,%
+avalanche_hybrid,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),- ,mean_pct,50.0262,%
+avalanche_hybrid,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),- ,stdev_pct,0.2360,%
+avalanche_hybrid,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),- ,min_pct,49.5220,%
+avalanche_hybrid,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),- ,max_pct,50.5182,%
+avalanche_hybrid,Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON),- ,hellinger,0.5044,0-1
+avalanche_component,-,ChaCha20,mean_pct,50.1632,%
+avalanche_component,-,ChaCha20,stdev_pct,0.8608,%
+avalanche_component,-,ChaCha20,min_pct,48.3333,%
+avalanche_component,-,ChaCha20,max_pct,51.9792,%
+avalanche_component,-,ChaCha20,hellinger,0.3516,0-1
+avalanche_component,-,SPECK,mean_pct,2.1433,%
+avalanche_component,-,SPECK,stdev_pct,0.2135,%
+avalanche_component,-,SPECK,min_pct,1.7323,%
+avalanche_component,-,SPECK,max_pct,2.7514,%
 avalanche_component,-,SPECK,hellinger,0.7071,0-1
-avalanche_component,-,SIMON,mean_pct,2.2028,%
-avalanche_component,-,SIMON,stdev_pct,0.2278,%
-avalanche_component,-,SIMON,min_pct,1.5625,%
-avalanche_component,-,SIMON,max_pct,2.7174,%
+avalanche_component,-,SIMON,mean_pct,2.1697,%
+avalanche_component,-,SIMON,stdev_pct,0.1717,%
+avalanche_component,-,SIMON,min_pct,1.8003,%
+avalanche_component,-,SIMON,max_pct,2.5815,%
 avalanche_component,-,SIMON,hellinger,0.7071,0-1
-avalanche_component,-,HDHL,mean_pct,1.1158,%
-avalanche_component,-,HDHL,stdev_pct,0.1161,%
-avalanche_component,-,HDHL,min_pct,0.9171,%
-avalanche_component,-,HDHL,max_pct,1.4266,%
+avalanche_component,-,HDHL,mean_pct,1.0810,%
+avalanche_component,-,HDHL,stdev_pct,0.1335,%
+avalanche_component,-,HDHL,min_pct,0.8492,%
+avalanche_component,-,HDHL,max_pct,1.3927,%
 avalanche_component,-,HDHL,hellinger,0.7071,0-1
-avalanche_component,-,TTEA,mean_pct,2.1654,%
-avalanche_component,-,TTEA,stdev_pct,0.1973,%
-avalanche_component,-,TTEA,min_pct,1.7323,%
-avalanche_component,-,TTEA,max_pct,2.6495,%
+avalanche_component,-,TTEA,mean_pct,2.1281,%
+avalanche_component,-,TTEA,stdev_pct,0.1817,%
+avalanche_component,-,TTEA,min_pct,1.8342,%
+avalanche_component,-,TTEA,max_pct,2.5815,%
 avalanche_component,-,TTEA,hellinger,0.7071,0-1

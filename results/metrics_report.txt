@@ -1,61 +1,71 @@
-================================================================================
-SecureText — Hybrid-A vs Hybrid-B Evaluation Report
-================================================================================
+==================================================================================
+SecureText — Full Metrics Report
+Generated: 2026-12-08T07:11:34
+Payload sizes: [100, 1000, 10000] B   |   Trials: 40
+==================================================================================
 
-Payload sizes: 100 B, 1 KB, 10 KB
+==================================================================================
+Hybrid-A  (ChaCha20+HDHL+SPECK+SIMON)
+==================================================================================
 
-================================================================================
-Hybrid-A and Hybrid-B — Encryption Time
-================================================================================
+[1,2,3] Encryption / Decryption Time, Latency, Throughput
+    size   enc(ms)       p95   dec(ms)       p95  lat(ms/KB)   tp(KB/s) energy(mJ/KB)
+     100    0.484    1.184    0.960    2.007      4.958    201.69      74.3710
+    1000    2.316    2.856    6.295    6.801      2.371    421.75      35.5663
+   10000   20.831   29.042   60.465   81.591      2.133    468.80      31.9969
 
-Encryption Time Comparison Between Hybrid-A and Hybrid-B
+[4] CPU / Memory
+    size    CPU(%)    RSS_d(KB)     peak(KB)
+     100   103.85        64.0      8442.0
+    1000    96.88         4.0     16463.0
+   10000    99.97         8.0     88053.0
 
-Payload size   Hybrid-A mean (ms)   Hybrid-A p95 (ms)   Hybrid-B mean (ms)   Hybrid-B p95 (ms)   Encryption speedup (B/A)
-100 B          0.218                0.718               0.396                0.720               1.82x
-1 KB           2.060                2.576               3.887                4.422               1.89x
-10 KB          19.869               20.694              37.981               39.893              1.91x
+[5] Network Usage (loopback socket)
+    size    sent(B)    recv(B)  expansion   echo
+     100        398        398      3.98x     OK
+    1000       2192       2192      2.19x     OK
+   10000      20212      20212      2.02x     OK
 
-================================================================================
-Hybrid-A and Hybrid-B — Decryption Time
-================================================================================
+[6,7] Hybrid end-to-end avalanche / diffusion (n=49424 bits, 40 trials)
+  mean       : 49.97%
+  stdev      : 0.19%
+  range      : [49.53%, 50.34%]
+  Hellinger  : 0.4974
 
-Decryption Time Comparison Between Hybrid-A and Hybrid-B
+==================================================================================
+Hybrid-B  (ChaCha20+TTEA+SPECK+SIMON)
+==================================================================================
 
-Payload size   Hybrid-A mean (ms)   Hybrid-A p95 (ms)   Hybrid-B mean (ms)   Hybrid-B p95 (ms)   Decryption speedup (B/A)
-100 B          0.365                0.948               0.828                1.501               2.27x
-1 KB           3.503                4.278               8.590                9.882               2.45x
-10 KB          34.191               35.871              86.479               93.881              2.53x
+[1,2,3] Encryption / Decryption Time, Latency, Throughput
+    size   enc(ms)       p95   dec(ms)       p95  lat(ms/KB)   tp(KB/s) energy(mJ/KB)
+     100    1.304    2.008    1.251    2.093     13.357     74.87     200.3528
+    1000    9.134    9.902    9.200   10.208      9.353    106.92     140.2960
+   10000   86.627   88.369   85.385   89.299      8.871    112.73     133.0589
 
-================================================================================
-Latency and Throughput
-================================================================================
+[4] CPU / Memory
+    size    CPU(%)    RSS_d(KB)     peak(KB)
+     100    99.94         0.0      8600.0
+    1000    99.54         0.0     14487.0
+   10000    99.75         0.0     87205.0
 
-Latency and Throughput Comparison Between Hybrid-A and Hybrid-B
+[5] Network Usage (loopback socket)
+    size    sent(B)    recv(B)  expansion   echo
+     100        414        414      4.14x     OK
+    1000       2208       2208      2.21x     OK
+   10000      20244      20244      2.02x     OK
 
-Payload size   Hybrid-A latency (ms/KB)   Hybrid-B latency (ms/KB)   Latency improvement (B/A)   Hybrid-A throughput (KB/s)   Hybrid-B throughput (KB/s)   Throughput improvement (A/B)
-100 B          2.180                     3.960                     1.82x lower                 458.71                      252.52                      1.82x higher
-1 KB           2.060                     3.887                     1.89x lower                 485.43                      257.26                      1.89x higher
-10 KB          1.986                     3.798                     1.91x lower                 503.30                      263.29                      1.91x higher
+[6,7] Hybrid end-to-end avalanche / diffusion (n=49792 bits, 40 trials)
+  mean       : 50.03%
+  stdev      : 0.24%
+  range      : [49.52%, 50.52%]
+  Hellinger  : 0.5044
 
-================================================================================
-CPU and Peak Memory 
-================================================================================
-
-CPU, Memory Utilisation 
-
-Evaluation metric   Hybrid-A   Hybrid-B
-CPU usage (%)       97.80      99.94
-Peak memory (KB)    87,429     87,173
-RSS delta (KB)      20         0
-
-================================================================================
-Avalanche Effect and Diffusion Quality
-================================================================================
-
-Avalanche Effect and Diffusion Quality Comparison
-
-Hybrid configuration   Mean avalanche (%)   Standard deviation (%)   Minimum (%)   Maximum (%)   Hellinger distance   Bits compared   Ideal (%)
-Hybrid-A               50.07                0.32                     49.51         50.42          0.5055               49,824          50
-Hybrid-B               49.98                0.36                     49.45         50.54          0.5141               49,984          50
-
-
+==================================================================================
+Per-component avalanche / diffusion (360 B plaintext)
+==================================================================================
+      cipher   mean(%)    stdev              range   Hellinger    n_bits
+    ChaCha20    50.16     0.86       [48.3, 52.0]      0.3516      2880
+       SPECK     2.14     0.21         [1.7, 2.8]      0.7071      2944
+       SIMON     2.17     0.17         [1.8, 2.6]      0.7071      2944
+        HDHL     1.08     0.13         [0.8, 1.4]      0.7071      2944
+        TTEA     2.13     0.18         [1.8, 2.6]      0.7071      2944
